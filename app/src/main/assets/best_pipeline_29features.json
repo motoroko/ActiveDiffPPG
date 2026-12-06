@@ -1,0 +1,415 @@
+{
+  "metadata": {
+    "model_architecture": "Ridge_Regression_Coupled",
+    "total_features": 29,
+    "dataset_samples": 1196,
+    "cohorts": [
+      "PPG-BP (219)",
+      "VitalDB (977)"
+    ],
+    "export_timestamp": "2026-12-04 19:47:23"
+  },
+  "features": [
+    "Systolic_Rise_Time_ms",
+    "Pulse_Width_50_ms",
+    "Pulse_Width_75_ms",
+    "Diastolic_Decay_Time_ms",
+    "Cycle_Duration_ms",
+    "Peak_Ratio",
+    "Pulse_Area",
+    "Stiffness_Index_m_s",
+    "Reflection_Index_pct",
+    "Mean_Systolic_Slope",
+    "Max_Systolic_Slope",
+    "Diastolic_Slope",
+    "Normalized_Pulse_Width",
+    "Total_Systolic_Energy",
+    "Total_Diastolic_Energy",
+    "Energy_Ratio",
+    "Peak_Ratio_a1_b1",
+    "Area_Ratio_b2_c2",
+    "Peak_Ratio_c1_d1",
+    "Slope_Ratio_max_mean",
+    "Energy_Spread_e1_f1",
+    "Area_Ratio",
+    "HR_bpm",
+    "Age",
+    "Gender_Binary",
+    "Height_cm",
+    "Weight_kg",
+    "BMI",
+    "Age_BMI"
+  ],
+  "morphology_features_count": 23,
+  "demographic_features_count": 6,
+  "scaler_mean": [
+    230.735786,
+    284.466555,
+    156.456605,
+    558.197324,
+    788.93311,
+    0.367547,
+    394.466555,
+    7.776179,
+    55.479199,
+    4.665412,
+    9.330824,
+    -1.95739,
+    0.367547,
+    173.051839,
+    362.828261,
+    0.543988,
+    0.82,
+    0.543988,
+    0.68,
+    2.0,
+    0.42,
+    0.543988,
+    78.477843,
+    57.340301,
+    0.5,
+    166.760033,
+    64.805184,
+    23.287393,
+    1339.014975
+  ],
+  "scaler_scale": [
+    77.38282,
+    74.711036,
+    41.09107,
+    145.065553,
+    148.755548,
+    0.104573,
+    74.377774,
+    1.809008,
+    29.511728,
+    1.084015,
+    2.16803,
+    0.747622,
+    0.104573,
+    58.037115,
+    94.292609,
+    0.41047,
+    1.0,
+    0.41047,
+    1.0,
+    1.0,
+    1.0,
+    0.41047,
+    14.889099,
+    14.643035,
+    0.5,
+    4.373083,
+    10.675135,
+    3.660629,
+    404.099291
+  ],
+  "sbp_pipeline": {
+    "model_type": "Ridge",
+    "alpha": 50.0,
+    "intercept": 142.1162,
+    "coefficients": [
+      -0.527395,
+      0.954665,
+      0.954665,
+      -0.624572,
+      -0.883431,
+      -1.304937,
+      -0.883431,
+      -1.368067,
+      1.722401,
+      -1.762496,
+      -1.762496,
+      0.130624,
+      -1.304937,
+      -0.527395,
+      -0.624572,
+      -1.351566,
+      0.0,
+      -1.351566,
+      0.0,
+      0.0,
+      0.0,
+      -1.351566,
+      4.317013,
+      3.71294,
+      -2.190155,
+      4.320751,
+      1.803672,
+      0.908553,
+      3.667623
+    ],
+    "outlier_bounds": {
+      "Systolic_Rise_Time_ms": {
+        "low": 4.0,
+        "high": 436.0
+      },
+      "Pulse_Width_50_ms": {
+        "low": 60.0,
+        "high": 492.0
+      },
+      "Pulse_Width_75_ms": {
+        "low": 33.0,
+        "high": 270.6
+      },
+      "Diastolic_Decay_Time_ms": {
+        "low": 28.5,
+        "high": 1090.5
+      },
+      "Cycle_Duration_ms": {
+        "low": 208.0,
+        "high": 1360.0
+      },
+      "Peak_Ratio": {
+        "low": 0.0871,
+        "high": 0.6179
+      },
+      "Pulse_Area": {
+        "low": 104.0,
+        "high": 680.0
+      },
+      "Stiffness_Index_m_s": {
+        "low": 0.143,
+        "high": 15.5492
+      },
+      "Reflection_Index_pct": {
+        "low": 4.6017,
+        "high": 94.2745
+      },
+      "Mean_Systolic_Slope": {
+        "low": 0.0849,
+        "high": 9.2561
+      },
+      "Max_Systolic_Slope": {
+        "low": 0.1698,
+        "high": 18.5122
+      },
+      "Diastolic_Slope": {
+        "low": -3.5731,
+        "high": -0.0933
+      },
+      "Normalized_Pulse_Width": {
+        "low": 0.0871,
+        "high": 0.6179
+      },
+      "Total_Systolic_Energy": {
+        "low": 3.0,
+        "high": 327.0
+      },
+      "Total_Diastolic_Energy": {
+        "low": 18.525,
+        "high": 708.825
+      },
+      "Energy_Ratio": {
+        "low": -0.0598,
+        "high": 0.9601
+      },
+      "Peak_Ratio_a1_b1": {
+        "low": 0.41,
+        "high": 1.23
+      },
+      "Area_Ratio_b2_c2": {
+        "low": -0.0598,
+        "high": 0.9601
+      },
+      "Peak_Ratio_c1_d1": {
+        "low": 0.34,
+        "high": 1.02
+      },
+      "Slope_Ratio_max_mean": {
+        "low": 1.0,
+        "high": 3.0
+      },
+      "Energy_Spread_e1_f1": {
+        "low": 0.21,
+        "high": 0.63
+      },
+      "Area_Ratio": {
+        "low": -0.0598,
+        "high": 0.9601
+      },
+      "HR_bpm": {
+        "low": 20.525,
+        "high": 134.825
+      },
+      "Age": {
+        "low": 0.0,
+        "high": 118.0
+      },
+      "Gender_Binary": {
+        "low": -2.5,
+        "high": 3.5
+      },
+      "Height_cm": {
+        "low": 120.0,
+        "high": 210.0
+      },
+      "Weight_kg": {
+        "low": 30.0,
+        "high": 180.0
+      },
+      "BMI": {
+        "low": 9.5161,
+        "high": 36.5742
+      },
+      "Age_BMI": {
+        "low": -259.7,
+        "high": 2970.94
+      }
+    }
+  },
+  "dbp_pipeline": {
+    "model_type": "Ridge",
+    "alpha": 50.0,
+    "intercept": 77.3278,
+    "coefficients": [
+      -0.748082,
+      0.395483,
+      0.395483,
+      -0.515701,
+      -0.892062,
+      -0.172403,
+      -0.892062,
+      -0.605435,
+      0.644645,
+      -0.781305,
+      -0.781305,
+      1.292291,
+      -0.172403,
+      -0.748082,
+      -0.515701,
+      -0.313862,
+      0.0,
+      -0.313862,
+      0.0,
+      0.0,
+      0.0,
+      -0.313862,
+      0.698406,
+      -0.413532,
+      0.912126,
+      1.571569,
+      1.353949,
+      0.851223,
+      1.10041
+    ],
+    "outlier_bounds": {
+      "Systolic_Rise_Time_ms": {
+        "low": 4.0,
+        "high": 436.0
+      },
+      "Pulse_Width_50_ms": {
+        "low": 60.0,
+        "high": 492.0
+      },
+      "Pulse_Width_75_ms": {
+        "low": 33.0,
+        "high": 270.6
+      },
+      "Diastolic_Decay_Time_ms": {
+        "low": 28.5,
+        "high": 1090.5
+      },
+      "Cycle_Duration_ms": {
+        "low": 208.0,
+        "high": 1360.0
+      },
+      "Peak_Ratio": {
+        "low": 0.0871,
+        "high": 0.6179
+      },
+      "Pulse_Area": {
+        "low": 104.0,
+        "high": 680.0
+      },
+      "Stiffness_Index_m_s": {
+        "low": 0.143,
+        "high": 15.5492
+      },
+      "Reflection_Index_pct": {
+        "low": 4.6017,
+        "high": 94.2745
+      },
+      "Mean_Systolic_Slope": {
+        "low": 0.0849,
+        "high": 9.2561
+      },
+      "Max_Systolic_Slope": {
+        "low": 0.1698,
+        "high": 18.5122
+      },
+      "Diastolic_Slope": {
+        "low": -3.5731,
+        "high": -0.0933
+      },
+      "Normalized_Pulse_Width": {
+        "low": 0.0871,
+        "high": 0.6179
+      },
+      "Total_Systolic_Energy": {
+        "low": 3.0,
+        "high": 327.0
+      },
+      "Total_Diastolic_Energy": {
+        "low": 18.525,
+        "high": 708.825
+      },
+      "Energy_Ratio": {
+        "low": -0.0598,
+        "high": 0.9601
+      },
+      "Peak_Ratio_a1_b1": {
+        "low": 0.41,
+        "high": 1.23
+      },
+      "Area_Ratio_b2_c2": {
+        "low": -0.0598,
+        "high": 0.9601
+      },
+      "Peak_Ratio_c1_d1": {
+        "low": 0.34,
+        "high": 1.02
+      },
+      "Slope_Ratio_max_mean": {
+        "low": 1.0,
+        "high": 3.0
+      },
+      "Energy_Spread_e1_f1": {
+        "low": 0.21,
+        "high": 0.63
+      },
+      "Area_Ratio": {
+        "low": -0.0598,
+        "high": 0.9601
+      },
+      "HR_bpm": {
+        "low": 20.525,
+        "high": 134.825
+      },
+      "Age": {
+        "low": 0.0,
+        "high": 118.0
+      },
+      "Gender_Binary": {
+        "low": -2.5,
+        "high": 3.5
+      },
+      "Height_cm": {
+        "low": 120.0,
+        "high": 210.0
+      },
+      "Weight_kg": {
+        "low": 30.0,
+        "high": 180.0
+      },
+      "BMI": {
+        "low": 9.5161,
+        "high": 36.5742
+      },
+      "Age_BMI": {
+        "low": -259.7,
+        "high": 2970.94
+      }
+    }
+  }
+}
