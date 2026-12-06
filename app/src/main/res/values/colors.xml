@@ -3,21 +3,24 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     
-    <!-- Primary Theme Colors -->
+    <!-- Primary Theme Colors (ActiveDiffPPG Clinical Telemetry) -->
     <color name="primary">#0D9488</color>
     <color name="primary_dark">#0F766E</color>
     <color name="primary_light">#CCFBF1</color>
+    <color name="primary_accent">#6BD8CB</color>
+    <color name="primary_tint_bg">#2629A195</color>
     
     <!-- Neutral Colors -->
-    <color name="page_bg">#0F172A</color>
-    <color name="card_bg">#1E293B</color>
-    <color name="card_stroke">#334155</color>
-    <color name="text_primary">#F8FAFC</color>
-    <color name="text_secondary">#94A3B8</color>
-    <color name="text_muted">#64748B</color>
+    <color name="page_bg">#0B1326</color>
+    <color name="card_bg">#171F33</color>
+    <color name="card_bg_low">#131B2E</color>
+    <color name="card_stroke">#2D3449</color>
+    <color name="text_primary">#DAE2FD</color>
+    <color name="text_secondary">#BCC9C6</color>
+    <color name="text_muted">#879391</color>
     
     <!-- Status & Signal Colors -->
-    <color name="status_green">#10B981</color>
+    <color name="status_green">#4EDEA3</color>
     <color name="status_green_bg">#064E3B</color>
     <color name="status_red">#EF4444</color>
     <color name="status_red_bg">#7F1D1D</color>
@@ -25,9 +28,9 @@
     <color name="status_orange_bg">#78350F</color>
     
     <!-- Graph Colors -->
-    <color name="graph_bg">#0B132B</color>
-    <color name="graph_grid">#1E293B</color>
-    <color name="graph_y">#10B981</color>
+    <color name="graph_bg">#060E20</color>
+    <color name="graph_grid">#171F33</color>
+    <color name="graph_y">#4EDEA3</color>
     <color name="graph_u">#38BDF8</color>
     <color name="graph_v">#F43F5E</color>
 </resources>

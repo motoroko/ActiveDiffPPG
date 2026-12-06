@@ -144,6 +144,10 @@ public class MainActivity extends AppCompatActivity {
     private String cameraId;
     private Size previewSize;
     private ImageReader imageReader;
+    private Surface previewSurface;
+    private final Object cameraLock = new Object();
+    private volatile boolean isActivityResumed = false;
+    private volatile boolean isCameraOpening = false;
 
     // Threading
     private HandlerThread backgroundThread;
@@ -647,26 +651,28 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void applyPreviewTorchMode() {
-        if (cameraDevice == null || captureSession == null) return;
-        try {
-            SurfaceTexture texture = textureView.getSurfaceTexture();
-            if (texture == null || previewSize == null || imageReader == null) return;
-            texture.setDefaultBufferSize(previewSize.getWidth(), previewSize.getHeight());
-            Surface previewSurface = new Surface(texture);
-            Surface readerSurface = imageReader.getSurface();
+        Handler handler = backgroundHandler;
+        if (handler == null) return;
+        handler.post(() -> {
+            synchronized (cameraLock) {
+                if (cameraDevice == null || captureSession == null || previewSurface == null || imageReader == null) {
+                    return;
+                }
+                try {
+                    CaptureRequest.Builder builder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
+                    builder.addTarget(previewSurface);
+                    builder.addTarget(imageReader.getSurface());
 
-            CaptureRequest.Builder builder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
-            builder.addTarget(previewSurface);
-            builder.addTarget(readerSurface);
+                    builder.set(CaptureRequest.CONTROL_MODE, CameraMetadata.CONTROL_MODE_AUTO);
+                    builder.set(CaptureRequest.CONTROL_AE_MODE, CameraMetadata.CONTROL_AE_MODE_ON);
+                    builder.set(CaptureRequest.FLASH_MODE, isTorchManualOn ? CameraMetadata.FLASH_MODE_TORCH : CameraMetadata.FLASH_MODE_OFF);
 
-            builder.set(CaptureRequest.CONTROL_MODE, CameraMetadata.CONTROL_MODE_AUTO);
-            builder.set(CaptureRequest.CONTROL_AE_MODE, CameraMetadata.CONTROL_AE_MODE_ON);
-            builder.set(CaptureRequest.FLASH_MODE, isTorchManualOn ? CameraMetadata.FLASH_MODE_TORCH : CameraMetadata.FLASH_MODE_OFF);
-
-            captureSession.setRepeatingRequest(builder.build(), null, backgroundHandler);
-        } catch (CameraAccessException e) {
-            Log.e(TAG, "Apply preview torch mode error: " + e.getMessage());
-        }
+                    captureSession.setRepeatingRequest(builder.build(), null, backgroundHandler);
+                } catch (Exception e) {
+                    Log.e(TAG, "Apply preview torch mode error: " + e.getMessage());
+                }
+            }
+        });
     }
 
     private void showEnableTorchPromptDialog() {
@@ -820,6 +826,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void finishMeasurementSession() {
+        // Otomatis nonaktifkan LED setelah pengukuran selesai agar tidak terus menyala
+        isTorchManualOn = false;
+        runOnUiThread(() -> updateTorchButtonUi(false));
+
         stopMeasurement("Pengukuran 60 Detik Selesai!");
 
         if (recordedSessionData.isEmpty()) {
@@ -1063,6 +1073,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        isActivityResumed = true;
         if (subjectManager != null && !subjectManager.hasSubjects()) {
             Intent intent = new Intent(MainActivity.this, SubjectManagementActivity.class);
             intent.putExtra(SubjectManagementActivity.EXTRA_ONBOARDING, true);
@@ -1072,7 +1083,9 @@ public class MainActivity extends AppCompatActivity {
         refreshSubjectDropdown();
         startBackgroundThread();
         if (textureView.isAvailable()) {
-            openCamera();
+            if (backgroundHandler != null) {
+                backgroundHandler.post(this::openCamera);
+            }
         } else {
             textureView.setSurfaceTextureListener(surfaceTextureListener);
         }
@@ -1080,6 +1093,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onPause() {
+        isActivityResumed = false;
         stopMeasurement("Aplikasi dijeda");
         closeCamera();
         stopBackgroundThread();
@@ -1088,99 +1102,141 @@ public class MainActivity extends AppCompatActivity {
 
     private void openCamera() {
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, new String[] { Manifest.permission.CAMERA },
-                    CAMERA_PERMISSION_REQUEST);
+            runOnUiThread(() -> ActivityCompat.requestPermissions(this, new String[] { Manifest.permission.CAMERA },
+                    CAMERA_PERMISSION_REQUEST));
             return;
         }
-        try {
-            for (String id : cameraManager.getCameraIdList()) {
-                CameraCharacteristics characteristics = cameraManager.getCameraCharacteristics(id);
-                Integer facing = characteristics.get(CameraCharacteristics.LENS_FACING);
-                if (facing != null && facing == CameraCharacteristics.LENS_FACING_BACK) {
-                    cameraId = id;
-                    StreamConfigurationMap map = characteristics
-                            .get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
-                    previewSize = map.getOutputSizes(SurfaceTexture.class)[0];
-
-                    imageReader = ImageReader.newInstance(640, 480, ImageFormat.YUV_420_888, 2);
-                    imageReader.setOnImageAvailableListener(onImageAvailableListener, backgroundHandler);
-
-                    cameraManager.openCamera(cameraId, stateCallback, backgroundHandler);
-                    break;
-                }
+        synchronized (cameraLock) {
+            if (!isActivityResumed || cameraDevice != null || isCameraOpening) {
+                return;
             }
-        } catch (Exception e) {
-            Log.e(TAG, "Open camera error: " + e.getMessage());
+            isCameraOpening = true;
+            try {
+                for (String id : cameraManager.getCameraIdList()) {
+                    CameraCharacteristics characteristics = cameraManager.getCameraCharacteristics(id);
+                    Integer facing = characteristics.get(CameraCharacteristics.LENS_FACING);
+                    if (facing != null && facing == CameraCharacteristics.LENS_FACING_BACK) {
+                        cameraId = id;
+                        StreamConfigurationMap map = characteristics
+                                .get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
+                        previewSize = map.getOutputSizes(SurfaceTexture.class)[0];
+
+                        if (imageReader != null) {
+                            imageReader.close();
+                        }
+                        imageReader = ImageReader.newInstance(640, 480, ImageFormat.YUV_420_888, 2);
+                        imageReader.setOnImageAvailableListener(onImageAvailableListener, backgroundHandler);
+
+                        cameraManager.openCamera(cameraId, stateCallback, backgroundHandler);
+                        return;
+                    }
+                }
+                isCameraOpening = false;
+            } catch (Exception e) {
+                isCameraOpening = false;
+                Log.e(TAG, "Open camera error: " + e.getMessage());
+            }
         }
     }
 
     private final CameraDevice.StateCallback stateCallback = new CameraDevice.StateCallback() {
         @Override
         public void onOpened(@NonNull CameraDevice camera) {
-            cameraDevice = camera;
+            synchronized (cameraLock) {
+                isCameraOpening = false;
+                if (!isActivityResumed) {
+                    camera.close();
+                    return;
+                }
+                cameraDevice = camera;
+            }
             createCameraSession();
         }
 
         @Override
         public void onDisconnected(@NonNull CameraDevice camera) {
-            camera.close();
-            cameraDevice = null;
+            synchronized (cameraLock) {
+                isCameraOpening = false;
+                camera.close();
+                if (cameraDevice == camera) {
+                    cameraDevice = null;
+                    captureSession = null;
+                }
+            }
         }
 
         @Override
         public void onError(@NonNull CameraDevice camera, int error) {
-            camera.close();
-            cameraDevice = null;
+            synchronized (cameraLock) {
+                isCameraOpening = false;
+                camera.close();
+                if (cameraDevice == camera) {
+                    cameraDevice = null;
+                    captureSession = null;
+                }
+            }
         }
     };
 
     private void createCameraSession() {
-        try {
-            SurfaceTexture texture = textureView.getSurfaceTexture();
-            texture.setDefaultBufferSize(previewSize.getWidth(), previewSize.getHeight());
-            Surface previewSurface = new Surface(texture);
-            Surface readerSurface = imageReader.getSurface();
+        synchronized (cameraLock) {
+            if (!isActivityResumed || cameraDevice == null || previewSize == null || imageReader == null) {
+                return;
+            }
+            try {
+                SurfaceTexture texture = textureView.getSurfaceTexture();
+                if (texture == null) return;
+                texture.setDefaultBufferSize(previewSize.getWidth(), previewSize.getHeight());
+                if (previewSurface != null) {
+                    previewSurface.release();
+                }
+                previewSurface = new Surface(texture);
+                Surface readerSurface = imageReader.getSurface();
 
-            cameraDevice.createCaptureSession(
-                    java.util.Arrays.asList(previewSurface, readerSurface),
-                    new CameraCaptureSession.StateCallback() {
-                        @Override
-                        public void onConfigured(@NonNull CameraCaptureSession session) {
-                            captureSession = session;
-                            startPreviewMode();
-                        }
+                cameraDevice.createCaptureSession(
+                        java.util.Arrays.asList(previewSurface, readerSurface),
+                        new CameraCaptureSession.StateCallback() {
+                            @Override
+                            public void onConfigured(@NonNull CameraCaptureSession session) {
+                                synchronized (cameraLock) {
+                                    if (!isActivityResumed || cameraDevice == null) {
+                                        session.close();
+                                        return;
+                                    }
+                                    captureSession = session;
+                                }
+                                startPreviewMode();
+                            }
 
-                        @Override
-                        public void onConfigureFailed(@NonNull CameraCaptureSession session) {
-                        }
-                    },
-                    backgroundHandler);
-        } catch (Exception e) {
-            Log.e(TAG, "Session creation error: " + e.getMessage());
+                            @Override
+                            public void onConfigureFailed(@NonNull CameraCaptureSession session) {
+                            }
+                        },
+                        backgroundHandler);
+            } catch (Exception e) {
+                Log.e(TAG, "Session creation error: " + e.getMessage());
+            }
         }
     }
 
     private void startPreviewMode() {
-        if (cameraDevice == null || captureSession == null)
-            return;
-        try {
-            SurfaceTexture texture = textureView.getSurfaceTexture();
-            texture.setDefaultBufferSize(previewSize.getWidth(), previewSize.getHeight());
-            Surface previewSurface = new Surface(texture);
-            Surface readerSurface = imageReader.getSurface();
+        synchronized (cameraLock) {
+            if (cameraDevice == null || captureSession == null || previewSurface == null || imageReader == null)
+                return;
+            try {
+                CaptureRequest.Builder builder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
+                builder.addTarget(previewSurface);
+                builder.addTarget(imageReader.getSurface());
 
-            CaptureRequest.Builder builder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
-            builder.addTarget(previewSurface);
-            builder.addTarget(readerSurface);
+                builder.set(CaptureRequest.CONTROL_MODE, CameraMetadata.CONTROL_MODE_AUTO);
+                builder.set(CaptureRequest.CONTROL_AE_MODE, CameraMetadata.CONTROL_AE_MODE_ON);
+                // Gunakan status manual torch saat di mode preview
+                builder.set(CaptureRequest.FLASH_MODE, isTorchManualOn ? CameraMetadata.FLASH_MODE_TORCH : CameraMetadata.FLASH_MODE_OFF);
 
-            builder.set(CaptureRequest.CONTROL_MODE, CameraMetadata.CONTROL_MODE_AUTO);
-            builder.set(CaptureRequest.CONTROL_AE_MODE, CameraMetadata.CONTROL_AE_MODE_ON);
-            // Gunakan status manual torch saat di mode preview
-            builder.set(CaptureRequest.FLASH_MODE, isTorchManualOn ? CameraMetadata.FLASH_MODE_TORCH : CameraMetadata.FLASH_MODE_OFF);
-
-            captureSession.setRepeatingRequest(builder.build(), null, backgroundHandler);
-        } catch (CameraAccessException e) {
-            Log.e(TAG, "Preview mode error: " + e.getMessage());
+                captureSession.setRepeatingRequest(builder.build(), null, backgroundHandler);
+            } catch (Exception e) {
+                Log.e(TAG, "Preview mode error: " + e.getMessage());
+            }
         }
     }
 
@@ -1660,17 +1716,36 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void closeCamera() {
-        if (captureSession != null) {
-            captureSession.close();
-            captureSession = null;
-        }
-        if (cameraDevice != null) {
-            cameraDevice.close();
-            cameraDevice = null;
-        }
-        if (imageReader != null) {
-            imageReader.close();
-            imageReader = null;
+        synchronized (cameraLock) {
+            isCameraOpening = false;
+            if (captureSession != null) {
+                try {
+                    captureSession.close();
+                } catch (Exception ignored) {
+                }
+                captureSession = null;
+            }
+            if (cameraDevice != null) {
+                try {
+                    cameraDevice.close();
+                } catch (Exception ignored) {
+                }
+                cameraDevice = null;
+            }
+            if (imageReader != null) {
+                try {
+                    imageReader.close();
+                } catch (Exception ignored) {
+                }
+                imageReader = null;
+            }
+            if (previewSurface != null) {
+                try {
+                    previewSurface.release();
+                } catch (Exception ignored) {
+                }
+                previewSurface = null;
+            }
         }
     }
 
@@ -1684,11 +1759,12 @@ public class MainActivity extends AppCompatActivity {
         if (backgroundThread != null) {
             backgroundThread.quitSafely();
             try {
-                backgroundThread.join();
-                backgroundThread = null;
-                backgroundHandler = null;
+                backgroundThread.join(150);
             } catch (InterruptedException e) {
                 e.printStackTrace();
+            } finally {
+                backgroundThread = null;
+                backgroundHandler = null;
             }
         }
     }
@@ -1696,7 +1772,11 @@ public class MainActivity extends AppCompatActivity {
     private final TextureView.SurfaceTextureListener surfaceTextureListener = new TextureView.SurfaceTextureListener() {
         @Override
         public void onSurfaceTextureAvailable(@NonNull SurfaceTexture surface, int width, int height) {
-            openCamera();
+            if (backgroundHandler != null) {
+                backgroundHandler.post(MainActivity.this::openCamera);
+            } else {
+                openCamera();
+            }
         }
 
         @Override
