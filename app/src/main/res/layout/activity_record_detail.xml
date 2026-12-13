@@ -26,11 +26,12 @@
             android:id="@+id/btnBack"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:paddingStart="4dp"
-            android:paddingEnd="8dp"
+            android:layout_height="44dp"
+            android:minWidth="0dp"
+            android:paddingStart="6dp"
+            android:paddingEnd="10dp"
             android:text="← Kembali"
-            android:textColor="@color/primary_light"
+            android:textColor="@color/primary_accent"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -39,7 +40,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:layout_marginStart="6dp">
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="8dp">
 
             <TextView
                 android:id="@+id/tvDetailTitle"
@@ -56,6 +58,8 @@
                 android:id="@+id/tvDetailSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:ellipsize="end"
                 android:text="26 Okt 2026, 21:57 • S01 Baseline"
                 android:textColor="@color/text_muted"
                 android:textSize="11sp" />
@@ -65,16 +69,17 @@
             android:id="@+id/btnUploadToPc"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
-            android:layout_height="34dp"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
+            android:layout_height="40dp"
+            android:minWidth="0dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             android:paddingTop="0dp"
             android:paddingBottom="0dp"
-            android:text="📤 Kirim PC"
-            android:textColor="@color/primary_light"
-            android:textSize="10.5sp"
+            android:text="Kirim PC"
+            android:textColor="@color/text_primary"
+            android:textSize="11sp"
             app:backgroundTint="@color/card_stroke"
-            app:cornerRadius="17dp" />
+            app:cornerRadius="20dp" />
     </LinearLayout>
 
     <!-- Scrollable Content Body -->
@@ -122,8 +127,8 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="🧠 Estimasi Tekanan Darah (Ridge ML - 29 Fitur)"
-                            android:textColor="@color/primary_light"
+                            android:text="Estimasi Tekanan Darah (Ridge ML - 29 Fitur)"
+                            android:textColor="@color/primary_accent"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -274,7 +279,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="vs t₀ (Acuan)"
+                                    android:text="vs t₀"
                                     android:textColor="@color/text_secondary"
                                     android:textSize="10sp" />
 
@@ -437,9 +442,9 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="📈 Evaluasi Sinyal Universal"
+                            android:text="Evaluasi Sinyal Universal"
                             android:textColor="@color/text_primary"
-                            android:textSize="12sp"
+                            android:textSize="12.5sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -462,57 +467,57 @@
                         <RadioButton
                             android:id="@+id/rbModeMulti"
                             android:layout_width="0dp"
-                            android:layout_height="32dp"
-                            android:layout_weight="1.15"
+                            android:layout_height="40dp"
+                            android:layout_weight="1.1"
                             android:layout_marginEnd="4dp"
                             android:background="@drawable/bg_radio_pill_selector"
                             android:button="@null"
                             android:checked="true"
                             android:gravity="center"
-                            android:text="Multi-Panel"
+                            android:text="Multi"
                             android:textColor="@color/text_radio_pill_selector"
-                            android:textSize="9.5sp"
+                            android:textSize="10.5sp"
                             android:textStyle="bold" />
 
                         <RadioButton
                             android:id="@+id/rbModePpg"
                             android:layout_width="0dp"
-                            android:layout_height="32dp"
+                            android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginEnd="4dp"
                             android:background="@drawable/bg_radio_pill_selector"
                             android:button="@null"
                             android:gravity="center"
-                            android:text="PPG Denyut"
+                            android:text="PPG"
                             android:textColor="@color/text_radio_pill_selector"
-                            android:textSize="9.5sp"
+                            android:textSize="10.5sp"
                             android:textStyle="bold" />
 
                         <RadioButton
                             android:id="@+id/rbModeNoise"
                             android:layout_width="0dp"
-                            android:layout_height="32dp"
+                            android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginEnd="4dp"
                             android:background="@drawable/bg_radio_pill_selector"
                             android:button="@null"
                             android:gravity="center"
-                            android:text="Derau U/V"
+                            android:text="U / V"
                             android:textColor="@color/text_radio_pill_selector"
-                            android:textSize="9.5sp"
+                            android:textSize="10.5sp"
                             android:textStyle="bold" />
 
                         <RadioButton
                             android:id="@+id/rbModeBpm"
                             android:layout_width="0dp"
-                            android:layout_height="32dp"
+                            android:layout_height="40dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_radio_pill_selector"
                             android:button="@null"
                             android:gravity="center"
-                            android:text="BPM Track"
+                            android:text="BPM"
                             android:textColor="@color/text_radio_pill_selector"
-                            android:textSize="9.5sp"
+                            android:textSize="10.5sp"
                             android:textStyle="bold" />
                     </RadioGroup>
 
@@ -533,56 +538,70 @@
                             android:layout_height="match_parent" />
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- Legend Guide Layout -->
+                    <!-- Legend Guide Layout (2 compact rows so it never clips on 320dp-360dp screens) -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginTop="8dp"
-                        android:gravity="center_vertical">
+                        android:orientation="vertical"
+                        android:layout_marginTop="8dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="🟢 Denyut Valid"
-                            android:textColor="@color/status_green"
-                            android:textSize="9.5sp" />
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="● Denyut Valid"
+                                android:textColor="@color/status_green"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:text="● Ditolak"
+                                android:textColor="@color/status_red_text"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:text="■ LED ON"
+                                android:textColor="@color/primary_accent"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:text="🔴 Ditolak"
-                            android:textColor="@color/status_red"
-                            android:textSize="9.5sp" />
+                            android:orientation="horizontal"
+                            android:layout_marginTop="3dp"
+                            android:gravity="center_vertical">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:text="🟦 Scaled U"
-                            android:textColor="@color/graph_u"
-                            android:textSize="9.5sp" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="— Scaled U"
+                                android:textColor="@color/graph_u"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:text="🟥 Scaled V"
-                            android:textColor="@color/graph_v"
-                            android:textSize="9.5sp" />
-
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="1dp"
-                            android:layout_weight="1" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="💡 Teal: LED ON"
-                            android:textColor="@color/primary_light"
-                            android:textSize="9.5sp" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:text="— Scaled V"
+                                android:textColor="@color/graph_v"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -607,9 +626,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="📊 Ringkasan Sinyal &amp; Subjek"
+                        android:text="Ringkasan Sinyal &amp; Subjek"
                         android:textColor="@color/text_primary"
-                        android:textSize="12sp"
+                        android:textSize="12.5sp"
                         android:textStyle="bold" />
 
                     <!-- Grid Metrik Row 1 -->
@@ -740,28 +759,28 @@
             android:id="@+id/btnDeleteRecord"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="0dp"
-            android:layout_height="46dp"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:layout_marginEnd="8dp"
-            android:text="🗑️ Hapus Record"
-            android:textColor="@color/status_red"
+            android:text="Hapus Record"
+            android:textColor="@color/status_red_text"
             android:textSize="12sp"
             app:strokeColor="@color/status_red"
             app:strokeWidth="1dp"
-            app:cornerRadius="14dp" />
+            app:cornerRadius="12dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSendRecordToPc"
             style="@style/Widget.Material3.Button"
             android:layout_width="0dp"
-            android:layout_height="46dp"
+            android:layout_height="48dp"
             android:layout_weight="1.2"
-            android:text="📤 Kirim ke PC"
+            android:text="Kirim ke PC"
             android:textColor="@color/white"
             android:textSize="12.5sp"
             android:textStyle="bold"
             app:backgroundTint="@color/primary"
-            app:cornerRadius="14dp" />
+            app:cornerRadius="12dp" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

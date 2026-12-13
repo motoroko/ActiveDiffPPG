@@ -23,8 +23,10 @@
     <color name="status_green">#4EDEA3</color>
     <color name="status_green_bg">#064E3B</color>
     <color name="status_red">#EF4444</color>
+    <color name="status_red_text">#FECACA</color>
     <color name="status_red_bg">#7F1D1D</color>
     <color name="status_orange">#F59E0B</color>
+    <color name="status_orange_text">#FDE68A</color>
     <color name="status_orange_bg">#78350F</color>
     
     <!-- Graph Colors -->

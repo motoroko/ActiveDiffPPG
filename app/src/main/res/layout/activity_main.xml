@@ -56,34 +56,34 @@
                 android:id="@+id/btnHistoryLogs"
                 style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="wrap_content"
-                android:layout_height="32dp"
+                android:layout_height="40dp"
                 android:minWidth="0dp"
                 android:layout_marginEnd="6dp"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
                 android:paddingTop="0dp"
                 android:paddingBottom="0dp"
                 android:text="Log Data"
                 android:textColor="@color/text_primary"
-                android:textSize="10.5sp"
+                android:textSize="11sp"
                 app:backgroundTint="@color/card_stroke"
-                app:cornerRadius="16dp" />
+                app:cornerRadius="20dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnServerConfig"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="wrap_content"
-                android:layout_height="32dp"
+                android:layout_height="40dp"
                 android:minWidth="0dp"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
                 android:paddingTop="0dp"
                 android:paddingBottom="0dp"
                 android:text="Server IP"
                 android:textColor="@color/primary_accent"
-                android:textSize="10.5sp"
+                android:textSize="11sp"
                 app:strokeColor="@color/primary"
-                app:cornerRadius="16dp" />
+                app:cornerRadius="20dp" />
         </LinearLayout>
 
         <TextView
@@ -140,7 +140,7 @@
 
                         <FrameLayout
                             android:layout_width="0dp"
-                            android:layout_height="36dp"
+                            android:layout_height="44dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_pill_dark">
 
@@ -158,65 +158,44 @@
                             android:id="@+id/btnManageSubjects"
                             style="@style/Widget.Material3.Button"
                             android:layout_width="wrap_content"
-                            android:layout_height="36dp"
+                            android:layout_height="44dp"
+                            android:minWidth="0dp"
                             android:layout_marginStart="8dp"
-                            android:paddingStart="12dp"
-                            android:paddingEnd="12dp"
-                            android:text="＋ Subjek"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="14dp"
+                            android:text="+ Subjek"
                             android:textColor="@color/white"
-                            android:textSize="11sp"
+                            android:textSize="11.5sp"
                             android:textStyle="bold"
                             app:backgroundTint="@color/primary"
-                            app:cornerRadius="18dp" />
+                            app:cornerRadius="12dp" />
                     </LinearLayout>
 
-                    <!-- Panel Ringkasan Spesifikasi Subjek (Read-Only Text Display) -->
+                    <!-- Panel Ringkasan Spesifikasi Subjek (Flat, Tanpa Nested Border) -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:background="@drawable/bg_surface_low_box"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
                         android:paddingTop="8dp"
-                        android:paddingBottom="8dp"
-                        android:layout_marginTop="8dp"
-                        android:layout_marginBottom="4dp">
+                        android:paddingBottom="2dp">
 
-                        <!-- Baris 1: Spesifikasi Fisik & Status Server Laptop -->
-                        <LinearLayout
+                        <TextView
+                            android:id="@+id/tvSubjectSpecsDisplay"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical">
+                            android:singleLine="true"
+                            android:ellipsize="end"
+                            android:text="Pria • 24 thn • 170 cm • 65 kg"
+                            android:textColor="@color/text_primary"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
 
-                            <TextView
-                                android:id="@+id/tvSubjectSpecsDisplay"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Pria • 24 thn • 170 cm • 65 kg"
-                                android:textColor="@color/text_primary"
-                                android:textSize="12sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/tvServerStatusBadge"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="monospace"
-                                android:text="● Server: Standby"
-                                android:textColor="@color/text_muted"
-                                android:textSize="10sp" />
-                        </LinearLayout>
-
-                        <!-- Baris 2: Badge BMI Dinamis & Catatan Subjek -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
                             android:gravity="center_vertical"
-                            android:layout_marginTop="4dp">
+                            android:layout_marginTop="3dp">
 
                             <TextView
                                 android:id="@+id/tvBmiBadge"
@@ -233,12 +212,22 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:layout_marginStart="10dp"
+                                android:layout_marginStart="8dp"
                                 android:text="Catatan: -"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="11sp"
                                 android:singleLine="true"
                                 android:ellipsize="end" />
+
+                            <TextView
+                                android:id="@+id/tvServerStatusBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:fontFamily="monospace"
+                                android:text="Server: Standby"
+                                android:textColor="@color/text_muted"
+                                android:textSize="10sp" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -246,16 +235,16 @@
                         android:id="@+id/btnSubjectHealthTrend"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="match_parent"
-                        android:layout_height="36dp"
+                        android:layout_height="44dp"
                         android:layout_marginTop="6dp"
-                        android:layout_marginBottom="4dp"
-                        android:paddingStart="10dp"
-                        android:paddingEnd="10dp"
+                        android:layout_marginBottom="2dp"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
                         android:paddingTop="0dp"
                         android:paddingBottom="0dp"
                         android:text="Tren Kesehatan &amp; Deteksi Dini Subjek"
                         android:textColor="@color/primary_accent"
-                        android:textSize="11.5sp"
+                        android:textSize="12sp"
                         android:textStyle="bold"
                         app:strokeColor="@color/primary"
                         app:strokeWidth="1dp"
@@ -264,9 +253,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="6dp"
                         android:layout_marginBottom="6dp"
-                        android:text="Pilih Mode Protokol Eksperimen:"
+                        android:text="Mode Protokol Eksperimen"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -280,17 +269,19 @@
                         <RadioButton
                             android:id="@+id/rbBaseline"
                             android:layout_width="0dp"
-                            android:layout_height="34dp"
+                            android:layout_height="44dp"
                             android:layout_weight="1"
                             android:layout_marginEnd="6dp"
                             android:background="@drawable/bg_radio_pill_selector"
                             android:button="@null"
                             android:checked="true"
                             android:drawableStart="@drawable/ic_radio_dot_selector"
-                            android:drawablePadding="6dp"
+                            android:drawablePadding="5dp"
                             android:gravity="center_vertical|start"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="8dp"
+                            android:paddingStart="9dp"
+                            android:paddingEnd="6dp"
+                            android:singleLine="true"
+                            android:ellipsize="end"
                             android:text="Baseline"
                             android:textColor="@color/text_radio_pill_selector"
                             android:textSize="11sp"
@@ -299,16 +290,18 @@
                         <RadioButton
                             android:id="@+id/rbValsalva"
                             android:layout_width="0dp"
-                            android:layout_height="34dp"
+                            android:layout_height="44dp"
                             android:layout_weight="1"
                             android:layout_marginEnd="6dp"
                             android:background="@drawable/bg_radio_pill_selector"
                             android:button="@null"
                             android:drawableStart="@drawable/ic_radio_dot_selector"
-                            android:drawablePadding="6dp"
+                            android:drawablePadding="5dp"
                             android:gravity="center_vertical|start"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="8dp"
+                            android:paddingStart="9dp"
+                            android:paddingEnd="6dp"
+                            android:singleLine="true"
+                            android:ellipsize="end"
                             android:text="Valsalva"
                             android:textColor="@color/text_radio_pill_selector"
                             android:textSize="11sp"
@@ -317,15 +310,17 @@
                         <RadioButton
                             android:id="@+id/rbDeepBreathing"
                             android:layout_width="0dp"
-                            android:layout_height="34dp"
+                            android:layout_height="44dp"
                             android:layout_weight="1.15"
                             android:background="@drawable/bg_radio_pill_selector"
                             android:button="@null"
                             android:drawableStart="@drawable/ic_radio_dot_selector"
-                            android:drawablePadding="6dp"
+                            android:drawablePadding="5dp"
                             android:gravity="center_vertical|start"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="8dp"
+                            android:paddingStart="9dp"
+                            android:paddingEnd="6dp"
+                            android:singleLine="true"
+                            android:ellipsize="end"
                             android:text="Deep Breath"
                             android:textColor="@color/text_radio_pill_selector"
                             android:textSize="10.5sp"
@@ -380,8 +375,8 @@
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_pill_red"
                             android:text="Tempelkan Jari ke Kamera &amp; LED"
-                            android:textColor="@color/status_red"
-                            android:textSize="10.5sp"
+                            android:textColor="@color/status_red_text"
+                            android:textSize="11sp"
                             android:textStyle="bold"
                             android:singleLine="true"
                             android:ellipsize="end" />
@@ -390,20 +385,20 @@
                             android:id="@+id/btnToggleTorch"
                             style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="wrap_content"
-                            android:layout_height="30dp"
+                            android:layout_height="40dp"
                             android:minWidth="0dp"
                             android:layout_marginTop="6dp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="14dp"
                             android:paddingTop="0dp"
                             android:paddingBottom="0dp"
                             android:fontFamily="monospace"
                             android:text="LED: OFF"
                             android:textColor="@color/text_secondary"
-                            android:textSize="10sp"
+                            android:textSize="11sp"
                             android:textStyle="bold"
                             app:backgroundTint="@color/card_stroke"
-                            app:cornerRadius="15dp" />
+                            app:cornerRadius="20dp" />
 
                         <TextView
                             android:id="@+id/tvCameraStats"
@@ -627,9 +622,9 @@
                         <RadioButton
                             android:id="@+id/rbChannelY"
                             android:layout_width="0dp"
-                            android:layout_height="32dp"
+                            android:layout_height="40dp"
                             android:layout_weight="1"
-                            android:layout_marginEnd="5dp"
+                            android:layout_marginEnd="6dp"
                             android:background="@drawable/bg_radio_pill_selector"
                             android:button="@null"
                             android:checked="true"
@@ -638,17 +633,17 @@
                             android:gravity="center_vertical|start"
                             android:paddingStart="8dp"
                             android:paddingEnd="6dp"
-                            android:text="Sinyal Nadi (Y)"
+                            android:text="Nadi (Y)"
                             android:textColor="@color/status_green"
-                            android:textSize="9sp"
+                            android:textSize="10sp"
                             android:textStyle="bold" />
 
                         <RadioButton
                             android:id="@+id/rbChannelUV"
                             android:layout_width="0dp"
-                            android:layout_height="32dp"
+                            android:layout_height="40dp"
                             android:layout_weight="1"
-                            android:layout_marginEnd="5dp"
+                            android:layout_marginEnd="6dp"
                             android:background="@drawable/bg_radio_pill_selector"
                             android:button="@null"
                             android:drawableStart="@drawable/ic_radio_dot_selector"
@@ -656,16 +651,16 @@
                             android:gravity="center_vertical|start"
                             android:paddingStart="8dp"
                             android:paddingEnd="6dp"
-                            android:text="Noise Ref (U/V)"
+                            android:text="Noise (U/V)"
                             android:textColor="@color/graph_u"
-                            android:textSize="9sp"
+                            android:textSize="10sp"
                             android:textStyle="bold" />
 
                         <RadioButton
                             android:id="@+id/rbChannelProcessed"
                             android:layout_width="0dp"
-                            android:layout_height="32dp"
-                            android:layout_weight="1.2"
+                            android:layout_height="40dp"
+                            android:layout_weight="1.15"
                             android:background="@drawable/bg_radio_pill_selector"
                             android:button="@null"
                             android:drawableStart="@drawable/ic_radio_dot_selector"
@@ -673,9 +668,9 @@
                             android:gravity="center_vertical|start"
                             android:paddingStart="8dp"
                             android:paddingEnd="6dp"
-                            android:text="Processed &amp; QC"
+                            android:text="QC Beat"
                             android:textColor="@color/primary_accent"
-                            android:textSize="9sp"
+                            android:textSize="10sp"
                             android:textStyle="bold" />
                     </RadioGroup>
 
@@ -862,11 +857,11 @@
                         android:id="@+id/btnViewLogDetailFromCard"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="match_parent"
-                        android:layout_height="40dp"
+                        android:layout_height="44dp"
                         android:layout_marginTop="10dp"
                         android:text="Buka Detail Grafik &amp; Analisis Sinyal"
                         android:textColor="@color/text_primary"
-                        android:textSize="11.5sp"
+                        android:textSize="12sp"
                         android:textStyle="bold"
                         app:backgroundTint="@color/card_stroke"
                         app:cornerRadius="12dp" />

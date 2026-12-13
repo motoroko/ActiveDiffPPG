@@ -26,11 +26,12 @@
             android:id="@+id/btnBack"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:paddingStart="6dp"
-            android:paddingEnd="10dp"
+            android:layout_height="44dp"
+            android:minWidth="0dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="12dp"
             android:text="← Kembali"
-            android:textColor="@color/primary_light"
+            android:textColor="@color/primary_accent"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -44,7 +45,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="📁 Riwayat Log CSV"
+                android:text="Riwayat Log CSV"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -74,7 +75,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="🔍 Filter Subjek:"
+            android:text="Filter Subjek:"
             android:textColor="@color/text_secondary"
             android:textSize="12sp"
             android:textStyle="bold"
@@ -82,7 +83,7 @@
 
         <FrameLayout
             android:layout_width="0dp"
-            android:layout_height="38dp"
+            android:layout_height="44dp"
             android:layout_weight="1"
             android:background="@drawable/bg_pill_dark">
 
@@ -114,7 +115,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="🌐 Target PC: http://192.168.1.41:8000"
+            android:text="Target PC: http://192.168.1.41:8000"
             android:textColor="@color/text_secondary"
             android:textSize="11sp"
             android:fontFamily="monospace"
@@ -125,12 +126,13 @@
             android:id="@+id/btnConfigServerHistory"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
-            android:layout_height="32dp"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp"
-            android:text="⚙️ Ganti IP"
-            android:textColor="@color/primary_light"
-            android:textSize="11sp" />
+            android:layout_height="40dp"
+            android:minWidth="0dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="Ganti IP"
+            android:textColor="@color/primary_accent"
+            android:textSize="11.5sp" />
     </LinearLayout>
 
     <!-- Baris Tombol Aksi Global (Kirim Semua & Hapus Semua) -->
@@ -149,27 +151,27 @@
             android:id="@+id/btnUploadAll"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="44dp"
             android:layout_weight="1"
-            android:layout_marginEnd="6dp"
-            android:text="📤 Kirim Semua ke PC"
-            android:textColor="@color/primary_light"
-            android:textSize="11sp"
+            android:layout_marginEnd="8dp"
+            android:text="Kirim Semua ke PC"
+            android:textColor="@color/text_primary"
+            android:textSize="11.5sp"
             app:backgroundTint="@color/card_stroke"
-            app:cornerRadius="20dp" />
+            app:cornerRadius="12dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDeleteAll"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:text="🗑️ Hapus Semua"
-            android:textColor="@color/status_red"
-            android:textSize="11sp"
+            android:layout_height="44dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="Hapus Semua"
+            android:textColor="@color/status_red_text"
+            android:textSize="11.5sp"
             app:strokeColor="@color/status_red"
-            app:cornerRadius="20dp" />
+            app:cornerRadius="12dp" />
     </LinearLayout>
 
     <!-- RecyclerView Daftar File CSV -->

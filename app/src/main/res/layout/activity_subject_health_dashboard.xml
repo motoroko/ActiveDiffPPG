@@ -14,66 +14,75 @@
         android:id="@+id/headerLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:paddingStart="12dp"
         android:paddingEnd="16dp"
         android:paddingTop="12dp"
-        android:paddingBottom="10dp"
-        android:gravity="center_vertical"
+        android:paddingBottom="8dp"
         app:layout_constraintTop_toTopOf="parent">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnBack"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:paddingStart="4dp"
-            android:paddingEnd="8dp"
-            android:text="← Kembali"
-            android:textColor="@color/primary_light"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:layout_marginStart="4dp">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBack"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:minWidth="0dp"
+                android:paddingStart="6dp"
+                android:paddingEnd="10dp"
+                android:text="← Kembali"
+                android:textColor="@color/primary_accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvDashboardSubjectName"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="8dp"
+                android:singleLine="true"
+                android:ellipsize="end"
                 android:text="S01 • Subjek Utama"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvDashboardSubtitle"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEditProfile"
+                style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Monitoring Sistem &amp; Deteksi Dini Kardiovaskular"
-                android:textColor="@color/primary"
+                android:layout_height="40dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="0dp"
+                android:paddingBottom="0dp"
+                android:text="Edit Profil"
+                android:textColor="@color/text_primary"
                 android:textSize="11sp"
-                android:textStyle="bold" />
+                app:backgroundTint="@color/card_stroke"
+                app:cornerRadius="20dp" />
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnEditProfile"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="wrap_content"
-            android:layout_height="34dp"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:paddingTop="0dp"
-            android:paddingBottom="0dp"
-            android:text="✏️ Edit Profil"
-            android:textColor="@color/primary_light"
-            android:textSize="10.5sp"
-            app:backgroundTint="@color/card_stroke"
-            app:cornerRadius="17dp" />
+        <TextView
+            android:id="@+id/tvDashboardSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="2dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="Monitoring Sistem &amp; Deteksi Dini Kardiovaskular"
+            android:textColor="@color/primary_accent"
+            android:textSize="11sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <!-- Scrollable Dashboard Content -->
@@ -161,33 +170,32 @@
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
 
-                    <!-- Baseline BP Bar -->
+                    <!-- Baseline BP Bar (Stacked 2 lines to avoid overlap) -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:background="@drawable/bg_pill_dark"
-                        android:paddingStart="10dp"
-                        android:paddingEnd="10dp"
-                        android:paddingTop="6dp"
-                        android:paddingBottom="6dp"
-                        android:layout_marginTop="8dp"
-                        android:gravity="center_vertical">
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_surface_low_box"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:layout_marginTop="8dp">
 
                         <TextView
                             android:id="@+id/tvProfileBaselineBp"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
                             android:text="Baseline Acuan (t₀): 120 / 80 mmHg"
-                            android:textColor="@color/primary_light"
+                            android:textColor="@color/primary_accent"
                             android:textSize="11sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/tvProfileNotes"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
                             android:text="Catatan: Subjek Sehat"
                             android:textColor="@color/text_muted"
                             android:textSize="10.5sp" />
@@ -212,8 +220,8 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="⏱️ Perubahan Relatif Sesi Terbaru (ΔBP)"
-                                android:textColor="@color/primary_light"
+                                android:text="Perubahan Relatif Sesi Terbaru (ΔBP)"
+                                android:textColor="@color/primary_accent"
                                 android:textSize="11.5sp"
                                 android:textStyle="bold" />
 
@@ -247,7 +255,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="vs t₀ (Acuan)"
+                                    android:text="vs t₀"
                                     android:textColor="@color/text_secondary"
                                     android:textSize="10sp" />
 
@@ -410,7 +418,8 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="📊 Analisis Fluktuasi &amp; Tren Kesehatan"
+                            android:layout_marginEnd="8dp"
+                            android:text="Analisis Fluktuasi &amp; Tren"
                             android:textColor="@color/text_primary"
                             android:textSize="12.5sp"
                             android:textStyle="bold" />
@@ -563,7 +572,8 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="📈 Tren Longitudinal Tekanan Darah"
+                            android:layout_marginEnd="8dp"
+                            android:text="Tren Longitudinal Tekanan Darah"
                             android:textColor="@color/text_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -587,7 +597,7 @@
                         <RadioButton
                             android:id="@+id/rbTrendAll"
                             android:layout_width="0dp"
-                            android:layout_height="32dp"
+                            android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginEnd="6dp"
                             android:background="@drawable/bg_radio_pill_selector"
@@ -596,13 +606,13 @@
                             android:gravity="center"
                             android:text="Semua"
                             android:textColor="@color/text_radio_pill_selector"
-                            android:textSize="10.5sp"
+                            android:textSize="11sp"
                             android:textStyle="bold" />
 
                         <RadioButton
                             android:id="@+id/rbTrendBp"
                             android:layout_width="0dp"
-                            android:layout_height="32dp"
+                            android:layout_height="40dp"
                             android:layout_weight="1.15"
                             android:layout_marginEnd="6dp"
                             android:background="@drawable/bg_radio_pill_selector"
@@ -610,20 +620,20 @@
                             android:gravity="center"
                             android:text="SBP / DBP"
                             android:textColor="@color/text_radio_pill_selector"
-                            android:textSize="10.5sp"
+                            android:textSize="11sp"
                             android:textStyle="bold" />
 
                         <RadioButton
                             android:id="@+id/rbTrendBpm"
                             android:layout_width="0dp"
-                            android:layout_height="32dp"
+                            android:layout_height="40dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_radio_pill_selector"
                             android:button="@null"
                             android:gravity="center"
                             android:text="Nadi (BPM)"
                             android:textColor="@color/text_radio_pill_selector"
-                            android:textSize="10.5sp"
+                            android:textSize="11sp"
                             android:textStyle="bold" />
                     </RadioGroup>
 
@@ -663,7 +673,8 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="🚨 Deteksi Dini &amp; Peringatan Klinis"
+                        android:layout_marginEnd="8dp"
+                        android:text="Deteksi Dini &amp; Peringatan Klinis"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -725,7 +736,8 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="📁 Riwayat Pengukuran Subjek Ini"
+                        android:layout_marginEnd="8dp"
+                        android:text="Riwayat Pengukuran Subjek Ini"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
